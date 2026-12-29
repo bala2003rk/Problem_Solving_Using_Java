@@ -1,20 +1,22 @@
 package Problem_Solving_Using_Java.Arrays;
 
+import java.math.BigInteger;
+
 public class P10 {
-  public static long[] productExceptSelf(int[] values) {
+  public static BigInteger[] productExceptSelf(int[] values) {
     if (values == null) {
       throw new IllegalArgumentException("Values must not be null");
     }
-    long[] products = new long[values.length];
-    long prefix = 1;
+    BigInteger[] products = new BigInteger[values.length];
+    BigInteger prefix = BigInteger.ONE;
     for (int i = 0; i < values.length; i++) {
       products[i] = prefix;
-      prefix *= values[i];
+      prefix = prefix.multiply(BigInteger.valueOf(values[i]));
     }
-    long suffix = 1;
+    BigInteger suffix = BigInteger.ONE;
     for (int i = values.length - 1; i >= 0; i--) {
-      products[i] *= suffix;
-      suffix *= values[i];
+      products[i] = products[i].multiply(suffix);
+      suffix = suffix.multiply(BigInteger.valueOf(values[i]));
     }
     return products;
   }

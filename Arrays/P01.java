@@ -5,29 +5,13 @@ public class P01 {
     if (values == null || values.length == 0) {
       throw new IllegalArgumentException("At least one value is required");
     }
-    return maxSubArray(values, 0, values.length - 1);
-  }
-
-  private static long maxSubArray(int[] values, int low, int high) {
-    if (low == high) {
-      return values[low];
+    long best = values[0];
+    long current = values[0];
+    for (int i = 1; i < values.length; i++) {
+      current = Math.max(values[i], current + values[i]);
+      best = Math.max(best, current);
     }
-    int middle = low + (high - low) / 2;
-    long left = maxSubArray(values, low, middle);
-    long right = maxSubArray(values, middle + 1, high);
-    long leftSum = Long.MIN_VALUE;
-    long sum = 0;
-    for (int i = middle; i >= low; i--) {
-      sum += values[i];
-      leftSum = Math.max(leftSum, sum);
-    }
-    long rightSum = Long.MIN_VALUE;
-    sum = 0;
-    for (int i = middle + 1; i <= high; i++) {
-      sum += values[i];
-      rightSum = Math.max(rightSum, sum);
-    }
-    return Math.max(Math.max(left, right), leftSum + rightSum);
+    return best;
   }
 
   public static void main(String[] args) {

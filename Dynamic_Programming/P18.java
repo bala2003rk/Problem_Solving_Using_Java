@@ -1,14 +1,17 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
+import java.math.BigInteger;
+
 /** 18. Count distinct subsequences of source equal to target. */
 public class P18 {
-  public static long numDistinct(String source, String target) {
+  public static BigInteger numDistinct(String source, String target) {
     if (source == null || target == null) throw new IllegalArgumentException("Strings must not be null");
-    long[] ways = new long[target.length() + 1];
-    ways[0] = 1;
+    BigInteger[] ways = new BigInteger[target.length() + 1];
+    java.util.Arrays.fill(ways, BigInteger.ZERO);
+    ways[0] = BigInteger.ONE;
     for (int i = 0; i < source.length(); i++)
       for (int j = target.length(); j >= 1; j--)
-        if (source.charAt(i) == target.charAt(j - 1)) ways[j] += ways[j - 1];
+        if (source.charAt(i) == target.charAt(j - 1)) ways[j] = ways[j].add(ways[j - 1]);
     return ways[target.length()];
   }
 
