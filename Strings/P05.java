@@ -1,14 +1,23 @@
 package Problem_Solving_Using_Java.Strings;
 
-/**
- * 5. Longest Substring Without Repeat
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.HashMap;
+import java.util.Map;
+
+/** Returns the length of the longest substring without repeated characters. */
 public class P05 {
+  public static int lengthOfLongestSubstring(String text) {
+    if (text == null) return 0;
+    Map<Character, Integer> lastSeen = new HashMap<>();
+    int start = 0, longest = 0;
+    for (int i = 0; i < text.length(); i++) {
+      Integer previous = lastSeen.put(text.charAt(i), i);
+      if (previous != null && previous >= start) start = previous + 1;
+      longest = Math.max(longest, i - start + 1);
+    }
+    return longest;
+  }
+
   public static void main(String[] args) {
-    String text = "programming";
-    System.out.println("String length: " + text.length());
+    System.out.println("Longest unique-substring length: " + lengthOfLongestSubstring("abcabcbb"));
   }
 }

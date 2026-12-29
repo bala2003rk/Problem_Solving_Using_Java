@@ -1,14 +1,24 @@
 package Problem_Solving_Using_Java.Strings;
 
-/**
- * 20. Count and Say
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Generates the nth term of the count-and-say sequence, starting from "1". */
 public class P20 {
+  public static String countAndSay(int n) {
+    if (n < 1) throw new IllegalArgumentException("n must be positive");
+    String term = "1";
+    for (int iteration = 1; iteration < n; iteration++) {
+      StringBuilder next = new StringBuilder();
+      for (int start = 0; start < term.length();) {
+        int end = start + 1;
+        while (end < term.length() && term.charAt(end) == term.charAt(start)) end++;
+        next.append(end - start).append(term.charAt(start));
+        start = end;
+      }
+      term = next.toString();
+    }
+    return term;
+  }
+
   public static void main(String[] args) {
-    String text = "programming";
-    System.out.println("String length: " + text.length());
+    System.out.println("Term 6: " + countAndSay(6));
   }
 }

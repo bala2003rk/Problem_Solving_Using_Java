@@ -1,14 +1,12 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 14. Rightmost Set Bit
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 14. Isolate the rightmost set bit, or return zero if none is set. */
 public class P14 {
+  public static int rightmostSetBit(int value) {
+    return value & -value;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("Rightmost set bit of 40: " + rightmostSetBit(40));
   }
 }

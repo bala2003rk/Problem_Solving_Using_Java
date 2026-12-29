@@ -1,15 +1,26 @@
 package Problem_Solving_Using_Java.Sorting_Searching;
 
-/**
- * 11. Upper Bound
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.Arrays;
+
+/** Upper bound: index of the first element > target, or array length. */
 public class P11 {
+  public static int upperBound(int[] sortedValues, int target) {
+    int low = 0;
+    int high = sortedValues.length;
+    while (low < high) {
+      int middle = low + (high - low) / 2;
+      if (sortedValues[middle] <= target) {
+        low = middle + 1;
+      } else {
+        high = middle;
+      }
+    }
+    return low;
+  }
+
   public static void main(String[] args) {
-    int[] values = {5, 2, 9, 1, 5};
-    java.util.Arrays.sort(values);
-    System.out.println("Sorted: " + java.util.Arrays.toString(values));
+    int[] values = {1, 2, 5, 5, 9};
+    System.out.println("Upper bound of 5 in " + Arrays.toString(values) + ": "
+        + upperBound(values, 5));
   }
 }

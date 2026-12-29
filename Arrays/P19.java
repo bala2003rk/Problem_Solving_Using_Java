@@ -1,14 +1,30 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 19. Majority Element
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.OptionalInt;
+
 public class P19 {
+  public static OptionalInt majorityElement(int[] values) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    int candidate = 0;
+    int balance = 0;
+    for (int value : values) {
+      if (balance == 0) {
+        candidate = value;
+      }
+      balance += value == candidate ? 1 : -1;
+    }
+    int occurrences = 0;
+    for (int value : values) {
+      if (value == candidate) {
+        occurrences++;
+      }
+    }
+    return occurrences > values.length / 2 ? OptionalInt.of(candidate) : OptionalInt.empty();
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Majority element: " + majorityElement(new int[] {2, 2, 1, 1, 1, 2, 2}));
   }
 }

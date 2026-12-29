@@ -1,14 +1,22 @@
 package Problem_Solving_Using_Java.Strings;
 
-/**
- * 15. Integer to Roman
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Converts an integer from 1 through 3999 into a canonical Roman numeral. */
 public class P15 {
+  public static String intToRoman(int number) {
+    if (number < 1 || number > 3999) throw new IllegalArgumentException("Expected 1 through 3999");
+    int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+    String[] symbols = {"M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"};
+    StringBuilder roman = new StringBuilder();
+    for (int i = 0; i < values.length; i++) {
+      while (number >= values[i]) {
+        roman.append(symbols[i]);
+        number -= values[i];
+      }
+    }
+    return roman.toString();
+  }
+
   public static void main(String[] args) {
-    String text = "programming";
-    System.out.println("String length: " + text.length());
+    System.out.println("1994 = " + intToRoman(1994));
   }
 }

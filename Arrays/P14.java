@@ -1,14 +1,27 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 14. Subarray Sum Equals K
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.HashMap;
+import java.util.Map;
+
 public class P14 {
+  public static long subarraySum(int[] values, int target) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    Map<Long, Long> prefixFrequencies = new HashMap<>();
+    prefixFrequencies.put(0L, 1L);
+    long prefixSum = 0;
+    long count = 0;
+    for (int value : values) {
+      prefixSum += value;
+      count += prefixFrequencies.getOrDefault(prefixSum - target, 0L);
+      prefixFrequencies.put(prefixSum, prefixFrequencies.getOrDefault(prefixSum, 0L) + 1);
+    }
+    return count;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Subarrays summing to 2: "
+        + subarraySum(new int[] {1, 1, 1}, 2));
   }
 }

@@ -1,17 +1,20 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 2. Climbing Stairs
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 2. Count ways to climb n stairs using steps of one or two. */
 public class P02 {
+  public static long climbStairs(int n) {
+    if (n < 0) throw new IllegalArgumentException("n must be non-negative");
+    long oneStepBefore = 1;
+    long twoStepsBefore = 1;
+    for (int step = 2; step <= n; step++) {
+      long ways = oneStepBefore + twoStepsBefore;
+      twoStepsBefore = oneStepBefore;
+      oneStepBefore = ways;
+    }
+    return oneStepBefore;
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Ways to climb 5 stairs = " + climbStairs(5));
   }
 }

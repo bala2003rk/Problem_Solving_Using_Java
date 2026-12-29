@@ -1,14 +1,19 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 20. Find Missing Number
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P20 {
+  /** Finds the absent value from the range 0 through values.length. */
+  public static int missingNumber(int[] values) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    int missing = values.length;
+    for (int i = 0; i < values.length; i++) {
+      missing ^= i ^ values[i];
+    }
+    return missing;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Missing number: " + missingNumber(new int[] {3, 0, 1}));
   }
 }

@@ -1,14 +1,20 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 18. Kadane's Algorithm
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P18 {
+  public static long kadane(int[] values) {
+    if (values == null || values.length == 0) {
+      throw new IllegalArgumentException("At least one value is required");
+    }
+    long bestEndingHere = values[0];
+    long bestOverall = values[0];
+    for (int i = 1; i < values.length; i++) {
+      bestEndingHere = Math.max(values[i], bestEndingHere + values[i]);
+      bestOverall = Math.max(bestOverall, bestEndingHere);
+    }
+    return bestOverall;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Kadane maximum sum: " + kadane(new int[] {-2, -3, 4, -1, -2, 1, 5, -3}));
   }
 }

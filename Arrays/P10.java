@@ -1,14 +1,26 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 10. Product Except Self
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P10 {
+  public static long[] productExceptSelf(int[] values) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    long[] products = new long[values.length];
+    long prefix = 1;
+    for (int i = 0; i < values.length; i++) {
+      products[i] = prefix;
+      prefix *= values[i];
+    }
+    long suffix = 1;
+    for (int i = values.length - 1; i >= 0; i--) {
+      products[i] *= suffix;
+      suffix *= values[i];
+    }
+    return products;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Products: " + java.util.Arrays.toString(
+        productExceptSelf(new int[] {1, 2, 3, 4})));
   }
 }

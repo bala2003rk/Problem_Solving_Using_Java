@@ -1,14 +1,15 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 17. Gray Code
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 17. Convert a non-negative integer to its binary-reflected Gray code. */
 public class P17 {
+  public static int grayCode(int value) {
+    if (value < 0) {
+      throw new IllegalArgumentException("Value must be non-negative");
+    }
+    return value ^ (value >>> 1);
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("Gray code of 10: " + grayCode(10));
   }
 }

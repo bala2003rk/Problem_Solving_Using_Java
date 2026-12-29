@@ -1,15 +1,6 @@
 package Problem_Solving_Using_Java.Greedy;
-
-/**
- * 6. Jump Game
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Determines whether the last index can be reached by forward jumps. */
 public class P06 {
-  public static void main(String[] args) {
-    int[] activities = {1, 3, 2, 5};
-    java.util.Arrays.sort(activities);
-    System.out.println("Greedy sorted input: " + java.util.Arrays.toString(activities));
-  }
+  public static boolean canReachEnd(int[] jumps) { if (jumps == null) throw new IllegalArgumentException("Jump array cannot be null"); if (jumps.length == 0) return false; long farthest = 0; for (int i = 0; i < jumps.length && i <= farthest; i++) { if (jumps[i] < 0) throw new IllegalArgumentException("Jump lengths cannot be negative"); farthest = Math.max(farthest, (long) i + jumps[i]); if (farthest >= jumps.length - 1) return true; } return false; }
+  public static void main(String[] args) { System.out.println("Can reach the final index: " + canReachEnd(new int[] {2, 3, 1, 1, 4})); }
 }

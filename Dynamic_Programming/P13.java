@@ -1,17 +1,22 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 13. Subset Sum
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 13. Subset-sum decision for non-negative integers. */
 public class P13 {
+  public static boolean subsetSum(int[] numbers, int target) {
+    if (numbers == null || target < 0) throw new IllegalArgumentException("Invalid numbers or target");
+    if (target == Integer.MAX_VALUE) throw new IllegalArgumentException("Subset-sum target is too large");
+    boolean[] possible = new boolean[target + 1];
+    possible[0] = true;
+    for (int number : numbers) {
+      if (number < 0) throw new IllegalArgumentException("Numbers must be non-negative");
+      for (int sum = target; sum >= number; sum--)
+        possible[sum] |= possible[sum - number];
+    }
+    return possible[target];
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Can [3, 34, 4, 12, 5, 2] sum to 9? "
+        + subsetSum(new int[] {3, 34, 4, 12, 5, 2}, 9));
   }
 }

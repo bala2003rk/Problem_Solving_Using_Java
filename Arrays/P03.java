@@ -1,14 +1,23 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 3. Contains Duplicate
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.HashSet;
+import java.util.Set;
+
 public class P03 {
+  public static boolean containsDuplicate(int[] values) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    Set<Integer> seen = new HashSet<>();
+    for (int value : values) {
+      if (!seen.add(value)) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Contains duplicate: " + containsDuplicate(new int[] {1, 2, 3, 1}));
   }
 }

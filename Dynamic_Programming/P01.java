@@ -1,17 +1,21 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 1. Fibonacci DP
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 1. Fibonacci numbers using an iterative, constant-space DP. */
 public class P01 {
+  public static long fibonacci(int n) {
+    if (n < 0) throw new IllegalArgumentException("n must be non-negative");
+    if (n < 2) return n;
+    long previous = 0;
+    long current = 1;
+    for (int i = 2; i <= n; i++) {
+      long next = previous + current;
+      previous = current;
+      current = next;
+    }
+    return current;
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Fibonacci(10) = " + fibonacci(10));
   }
 }

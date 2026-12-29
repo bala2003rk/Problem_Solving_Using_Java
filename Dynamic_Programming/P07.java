@@ -1,17 +1,24 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 7. Longest Common Subsequence
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 7. Longest common subsequence length using O(min(m,n)) extra space. */
 public class P07 {
+  public static int lcs(String first, String second) {
+    if (first == null || second == null) throw new IllegalArgumentException("Strings must not be null");
+    if (second.length() > first.length()) return lcs(second, first);
+    int[] dp = new int[second.length() + 1];
+    for (int i = 1; i <= first.length(); i++) {
+      int diagonal = 0;
+      for (int j = 1; j <= second.length(); j++) {
+        int above = dp[j];
+        dp[j] = first.charAt(i - 1) == second.charAt(j - 1)
+            ? diagonal + 1 : Math.max(dp[j], dp[j - 1]);
+        diagonal = above;
+      }
+    }
+    return dp[second.length()];
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("LCS length of \"abcde\" and \"ace\" = " + lcs("abcde", "ace"));
   }
 }

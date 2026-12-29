@@ -3,16 +3,17 @@ package Problem_Solving_Using_Java.Recursion_Backtracking;
 /**
  * 1. Factorial
  *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
+ * Recursive definition: n! = n * (n - 1)!, with 0! = 1.
+ * Time: O(n); stack space: O(n).
  */
 public class P01 {
-  static int factorial(int n) {
+  public static long factorial(int n) {
+    if (n < 0) throw new IllegalArgumentException("n must be non-negative");
     if (n <= 1) return 1;
-    return n * factorial(n - 1);
+    return Math.multiplyExact(n, factorial(n - 1));
   }
 
   public static void main(String[] args) {
-    System.out.println("Factorial(5) = " + factorial(5));
+    System.out.println("5! = " + factorial(5));
   }
 }

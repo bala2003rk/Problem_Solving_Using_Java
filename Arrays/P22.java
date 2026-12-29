@@ -1,14 +1,34 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 22. Search in Rotated Sorted Array
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P22 {
+  public static int search(int[] rotatedSortedValues, int target) {
+    if (rotatedSortedValues == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    int left = 0;
+    int right = rotatedSortedValues.length - 1;
+    while (left <= right) {
+      int middle = left + (right - left) / 2;
+      if (rotatedSortedValues[middle] == target) {
+        return middle;
+      }
+      if (rotatedSortedValues[left] <= rotatedSortedValues[middle]) {
+        if (rotatedSortedValues[left] <= target && target < rotatedSortedValues[middle]) {
+          right = middle - 1;
+        } else {
+          left = middle + 1;
+        }
+      } else if (rotatedSortedValues[middle] < target
+          && target <= rotatedSortedValues[right]) {
+        left = middle + 1;
+      } else {
+        right = middle - 1;
+      }
+    }
+    return -1;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Index of 0: " + search(new int[] {4, 5, 6, 7, 0, 1, 2}, 0));
   }
 }

@@ -1,14 +1,21 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 19. And Range
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 19. Compute the bitwise AND of every integer in [left, right]. */
 public class P19 {
+  public static int andRange(int left, int right) {
+    if (left < 0 || right < left) {
+      throw new IllegalArgumentException("Require 0 <= left <= right");
+    }
+    int shifts = 0;
+    while (left != right) {
+      left >>>= 1;
+      right >>>= 1;
+      shifts++;
+    }
+    return left << shifts;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("AND of [5, 7]: " + andRange(5, 7));
   }
 }

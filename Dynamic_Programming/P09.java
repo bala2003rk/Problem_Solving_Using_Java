@@ -1,17 +1,26 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 9. Edit Distance
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 9. Levenshtein edit distance using O(min(m,n)) extra space. */
 public class P09 {
+  public static int editDistance(String source, String target) {
+    if (source == null || target == null) throw new IllegalArgumentException("Strings must not be null");
+    if (target.length() > source.length()) return editDistance(target, source);
+    int[] dp = new int[target.length() + 1];
+    for (int j = 0; j <= target.length(); j++) dp[j] = j;
+    for (int i = 1; i <= source.length(); i++) {
+      int diagonal = dp[0];
+      dp[0] = i;
+      for (int j = 1; j <= target.length(); j++) {
+        int above = dp[j];
+        dp[j] = source.charAt(i - 1) == target.charAt(j - 1)
+            ? diagonal : 1 + Math.min(diagonal, Math.min(dp[j], dp[j - 1]));
+        diagonal = above;
+      }
+    }
+    return dp[target.length()];
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Edit distance from \"horse\" to \"ros\" = " + editDistance("horse", "ros"));
   }
 }

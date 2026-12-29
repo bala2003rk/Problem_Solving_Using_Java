@@ -1,14 +1,29 @@
 package Problem_Solving_Using_Java.Strings;
 
-/**
- * 2. Longest Palindromic Substring
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Finds the longest palindromic substring by expanding around each center. */
 public class P02 {
+  public static String longestPalindrome(String text) {
+    if (text == null || text.isEmpty()) return "";
+    int start = 0, end = 0;
+    for (int center = 0; center < text.length(); center++) {
+      int length = Math.max(expand(text, center, center), expand(text, center, center + 1));
+      if (length > end - start + 1) {
+        start = center - (length - 1) / 2;
+        end = center + length / 2;
+      }
+    }
+    return text.substring(start, end + 1);
+  }
+
+  private static int expand(String text, int left, int right) {
+    while (left >= 0 && right < text.length() && text.charAt(left) == text.charAt(right)) {
+      left--;
+      right++;
+    }
+    return right - left - 1;
+  }
+
   public static void main(String[] args) {
-    String text = "programming";
-    System.out.println("String length: " + text.length());
+    System.out.println("Longest palindrome: " + longestPalindrome("babad"));
   }
 }

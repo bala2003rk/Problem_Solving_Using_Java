@@ -1,14 +1,29 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 4. Two Sum
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.HashMap;
+import java.util.Map;
+
 public class P04 {
+  public static int[] twoSum(int[] values, int target) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    Map<Integer, Integer> indexByValue = new HashMap<>();
+    for (int i = 0; i < values.length; i++) {
+      long complement = (long) target - values[i];
+      if (complement >= Integer.MIN_VALUE && complement <= Integer.MAX_VALUE) {
+        Integer complementIndex = indexByValue.get((int) complement);
+        if (complementIndex != null) {
+          return new int[] {complementIndex, i};
+        }
+      }
+      indexByValue.put(values[i], i);
+    }
+    return new int[0];
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    int[] result = twoSum(new int[] {2, 7, 11, 15}, 9);
+    System.out.println("Matching indices: " + java.util.Arrays.toString(result));
   }
 }

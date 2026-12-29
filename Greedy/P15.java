@@ -1,15 +1,6 @@
 package Problem_Solving_Using_Java.Greedy;
-
-/**
- * 15. Lemonade Change
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Determines whether every lemonade customer receives correct change. */
 public class P15 {
-  public static void main(String[] args) {
-    int[] activities = {1, 3, 2, 5};
-    java.util.Arrays.sort(activities);
-    System.out.println("Greedy sorted input: " + java.util.Arrays.toString(activities));
-  }
+  public static boolean canGiveChange(int[] bills){if(bills==null)throw new IllegalArgumentException("Bills cannot be null");int five=0,ten=0;for(int b:bills){if(b==5)five++;else if(b==10){if(five==0)return false;five--;ten++;}else if(b==20){if(ten>0&&five>0){ten--;five--;}else if(five>=3)five-=3;else return false;}else throw new IllegalArgumentException("Bills must be 5, 10, or 20");}return true;}
+  public static void main(String[] args){System.out.println("Can provide change: "+canGiveChange(new int[]{5,5,5,10,20}));}
 }

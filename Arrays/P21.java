@@ -1,14 +1,32 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 21. Find Duplicate
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P21 {
+  /** Finds the repeated value in an array of length n + 1 with values in [1, n]. */
+  public static int findDuplicate(int[] values) {
+    if (values == null || values.length < 2) {
+      throw new IllegalArgumentException("At least two values are required");
+    }
+    int maximum = values.length - 1;
+    for (int value : values) {
+      if (value < 1 || value > maximum) {
+        throw new IllegalArgumentException("Values must be in the range 1 through n");
+      }
+    }
+    int slow = values[0];
+    int fast = values[0];
+    do {
+      slow = values[slow];
+      fast = values[values[fast]];
+    } while (slow != fast);
+    slow = values[0];
+    while (slow != fast) {
+      slow = values[slow];
+      fast = values[fast];
+    }
+    return slow;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Duplicate value: " + findDuplicate(new int[] {1, 3, 4, 2, 2}));
   }
 }

@@ -1,15 +1,34 @@
 package Problem_Solving_Using_Java.Sorting_Searching;
 
-/**
- * 13. Find First and Last Position
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.Arrays;
+
+/** Returns the first and last index of target in sorted values, or {-1, -1}. */
 public class P13 {
+  public static int[] searchRange(int[] sortedValues, int target) {
+    int first = bound(sortedValues, target, false);
+    if (first == sortedValues.length || sortedValues[first] != target) {
+      return new int[] {-1, -1};
+    }
+    return new int[] {first, bound(sortedValues, target, true) - 1};
+  }
+
+  private static int bound(int[] values, int target, boolean afterEquals) {
+    int low = 0;
+    int high = values.length;
+    while (low < high) {
+      int middle = low + (high - low) / 2;
+      if (values[middle] < target || (afterEquals && values[middle] == target)) {
+        low = middle + 1;
+      } else {
+        high = middle;
+      }
+    }
+    return low;
+  }
+
   public static void main(String[] args) {
-    int[] values = {5, 2, 9, 1, 5};
-    java.util.Arrays.sort(values);
-    System.out.println("Sorted: " + java.util.Arrays.toString(values));
+    int[] values = {1, 2, 5, 5, 5, 9};
+    System.out.println("Range of 5 in " + Arrays.toString(values) + ": "
+        + Arrays.toString(searchRange(values, 5)));
   }
 }

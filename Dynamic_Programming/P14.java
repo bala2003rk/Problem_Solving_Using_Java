@@ -1,17 +1,28 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 14. Minimum Partition
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 14. Minimize the difference between two subset sums. */
 public class P14 {
+  public static int minimumPartitionDifference(int[] numbers) {
+    if (numbers == null) throw new IllegalArgumentException("Numbers must not be null");
+    long total = 0;
+    for (int number : numbers) {
+      if (number < 0) throw new IllegalArgumentException("Numbers must be non-negative");
+      total += number;
+    }
+    long half = total / 2;
+    if (half >= Integer.MAX_VALUE) throw new IllegalArgumentException("Subset-sum target is too large");
+    boolean[] possible = new boolean[(int) half + 1];
+    possible[0] = true;
+    for (int number : numbers)
+      for (int sum = possible.length - 1; sum >= number; sum--)
+        possible[sum] |= possible[sum - number];
+    for (int sum = possible.length - 1; sum >= 0; sum--)
+      if (possible[sum]) return (int) (total - 2L * sum);
+    return 0;
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Minimum partition difference for [1, 6, 11, 5] = "
+        + minimumPartitionDifference(new int[] {1, 6, 11, 5}));
   }
 }

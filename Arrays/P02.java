@@ -1,14 +1,23 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 2. Buy and Sell Stock
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P02 {
+  public static long maxProfit(int[] prices) {
+    if (prices == null) {
+      throw new IllegalArgumentException("Prices must not be null");
+    }
+    if (prices.length < 2) {
+      return 0;
+    }
+    int lowestPrice = prices[0];
+    long bestProfit = 0;
+    for (int i = 1; i < prices.length; i++) {
+      bestProfit = Math.max(bestProfit, (long) prices[i] - lowestPrice);
+      lowestPrice = Math.min(lowestPrice, prices[i]);
+    }
+    return bestProfit;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Maximum profit: " + maxProfit(new int[] {7, 1, 5, 3, 6, 4}));
   }
 }

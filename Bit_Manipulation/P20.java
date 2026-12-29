@@ -1,14 +1,19 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 20. Or Range
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 20. Compute the bitwise OR of every integer in [left, right]. */
 public class P20 {
+  public static int orRange(int left, int right) {
+    if (left < 0 || right < left) {
+      throw new IllegalArgumentException("Require 0 <= left <= right");
+    }
+    int differingBits = left ^ right;
+    if (differingBits == 0) return left;
+    int highestDifferingBit = Integer.SIZE - 1 - Integer.numberOfLeadingZeros(differingBits);
+    int lowerBits = (1 << (highestDifferingBit + 1)) - 1;
+    return left | right | lowerBits;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("OR of [5, 8]: " + orRange(5, 8));
   }
 }

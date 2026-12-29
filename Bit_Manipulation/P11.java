@@ -1,14 +1,25 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 11. Subset by Mask
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.ArrayList;
+import java.util.List;
+
+/** 11. Select subset elements whose corresponding mask bits are set. */
 public class P11 {
+  public static List<Integer> subsetByMask(int[] values, long mask) {
+    if (values.length > Long.SIZE) {
+      throw new IllegalArgumentException("A long mask supports at most 64 elements");
+    }
+    List<Integer> subset = new ArrayList<>();
+    for (int i = 0; i < values.length; i++) {
+      if ((mask & (1L << i)) != 0) {
+        subset.add(values[i]);
+      }
+    }
+    return subset;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    int[] values = {10, 20, 30, 40};
+    System.out.println("Subset for mask 1010: " + subsetByMask(values, 0b1010));
   }
 }

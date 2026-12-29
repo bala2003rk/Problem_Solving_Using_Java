@@ -1,14 +1,12 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 6. Power of Two
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 6. Test whether a positive integer is a power of two. */
 public class P06 {
+  public static boolean isPowerOfTwo(int value) {
+    return value > 0 && (value & (value - 1)) == 0;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("32 is a power of two: " + isPowerOfTwo(32));
   }
 }

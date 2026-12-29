@@ -1,14 +1,25 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 18. Power Set
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.ArrayList;
+import java.util.List;
+
+/** 18. Generate the power set of the supplied values. */
 public class P18 {
+  public static List<List<Integer>> powerSet(int[] values) {
+    List<List<Integer>> subsets = new ArrayList<>();
+    subsets.add(new ArrayList<Integer>());
+    for (int value : values) {
+      int existingCount = subsets.size();
+      for (int i = 0; i < existingCount; i++) {
+        List<Integer> extended = new ArrayList<>(subsets.get(i));
+        extended.add(value);
+        subsets.add(extended);
+      }
+    }
+    return subsets;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("Power set of [1, 2, 3]: " + powerSet(new int[] {1, 2, 3}));
   }
 }

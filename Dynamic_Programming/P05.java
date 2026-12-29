@@ -1,17 +1,24 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 5. Coin Change
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+import java.util.HashSet;
+import java.util.Set;
+
+/** 5. Count unordered combinations of coins that make an amount. */
 public class P05 {
+  public static long countWays(int[] coins, int amount) {
+    if (coins == null || amount < 0) throw new IllegalArgumentException("Invalid coins or amount");
+    long[] ways = new long[amount + 1];
+    ways[0] = 1;
+    Set<Integer> processed = new HashSet<>();
+    for (int coin : coins) {
+      if (coin <= 0) throw new IllegalArgumentException("Coin values must be positive");
+      if (!processed.add(coin)) continue;
+      for (int value = coin; value <= amount; value++) ways[value] += ways[value - coin];
+    }
+    return ways[amount];
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Ways to make 5 with [1, 2, 5] = " + countWays(new int[] {1, 2, 5}, 5));
   }
 }

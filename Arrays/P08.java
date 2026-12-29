@@ -1,14 +1,24 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 8. Move Zeroes
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P08 {
+  public static void moveZeroes(int[] values) {
+    if (values == null) {
+      throw new IllegalArgumentException("Values must not be null");
+    }
+    int nextNonZero = 0;
+    for (int value : values) {
+      if (value != 0) {
+        values[nextNonZero++] = value;
+      }
+    }
+    while (nextNonZero < values.length) {
+      values[nextNonZero++] = 0;
+    }
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    int[] values = {0, 1, 0, 3, 12};
+    moveZeroes(values);
+    System.out.println("After moving zeroes: " + java.util.Arrays.toString(values));
   }
 }

@@ -1,14 +1,17 @@
 package Problem_Solving_Using_Java.Bit_Manipulation;
 
-/**
- * 5. Count Set Bits
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 5. Count set bits using Brian Kernighan's algorithm. */
 public class P05 {
+  public static int countSetBits(int value) {
+    int count = 0;
+    while (value != 0) {
+      value &= value - 1;
+      count++;
+    }
+    return count;
+  }
+
   public static void main(String[] args) {
-    int value = 13;
-    System.out.println("13 in binary: " + Integer.toBinaryString(value));
+    System.out.println("Set bits in 29: " + countSetBits(29));
   }
 }

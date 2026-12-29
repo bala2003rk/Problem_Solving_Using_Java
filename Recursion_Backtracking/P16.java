@@ -1,18 +1,30 @@
 package Problem_Solving_Using_Java.Recursion_Backtracking;
 
+import java.math.BigInteger;
+
 /**
  * 16. Unique Paths
  *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
+ * Counts paths through an empty rows-by-columns grid, moving only right or down.
+ * Time and memo space: O(rows * columns).
  */
 public class P16 {
-  static int factorial(int n) {
-    if (n <= 1) return 1;
-    return n * factorial(n - 1);
+  public static BigInteger uniquePaths(int rows, int columns) {
+    if (rows < 0 || columns < 0) throw new IllegalArgumentException("dimensions must be non-negative");
+    if (rows == 0 || columns == 0) return BigInteger.ZERO;
+    return countPaths(rows - 1, columns - 1, new BigInteger[rows][columns]);
+  }
+
+  private static BigInteger countPaths(int row, int column, BigInteger[][] memo) {
+    if (row == 0 || column == 0) return BigInteger.ONE;
+    if (memo[row][column] == null) {
+      memo[row][column] =
+          countPaths(row - 1, column, memo).add(countPaths(row, column - 1, memo));
+    }
+    return memo[row][column];
   }
 
   public static void main(String[] args) {
-    System.out.println("Factorial(5) = " + factorial(5));
+    System.out.println("3x7 grid: " + uniquePaths(3, 7));
   }
 }

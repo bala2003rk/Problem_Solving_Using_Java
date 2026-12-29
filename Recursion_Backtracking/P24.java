@@ -3,16 +3,22 @@ package Problem_Solving_Using_Java.Recursion_Backtracking;
 /**
  * 24. Subset Sum
  *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
+ * Determines whether any subset of the values sums to target; negative values are supported.
+ * Time: O(2^n); recursion space: O(n).
  */
 public class P24 {
-  static int factorial(int n) {
-    if (n <= 1) return 1;
-    return n * factorial(n - 1);
+  public static boolean subsetSum(int[] values, int target) {
+    return search(values, 0, target);
+  }
+
+  private static boolean search(int[] values, int index, long remaining) {
+    if (remaining == 0) return true;
+    if (index == values.length) return false;
+    return search(values, index + 1, remaining - values[index])
+        || search(values, index + 1, remaining);
   }
 
   public static void main(String[] args) {
-    System.out.println("Factorial(5) = " + factorial(5));
+    System.out.println(subsetSum(new int[] {3, 34, 4, 12, 5, 2}, 9));
   }
 }

@@ -1,14 +1,29 @@
 package Problem_Solving_Using_Java.Arrays;
 
-/**
- * 11. Trapping Rain Water
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
 public class P11 {
+  public static long trappedWater(int[] heights) {
+    if (heights == null) {
+      throw new IllegalArgumentException("Heights must not be null");
+    }
+    int left = 0;
+    int right = heights.length - 1;
+    int leftMaximum = 0;
+    int rightMaximum = 0;
+    long water = 0;
+    while (left < right) {
+      if (heights[left] <= heights[right]) {
+        leftMaximum = Math.max(leftMaximum, heights[left]);
+        water += leftMaximum - heights[left++];
+      } else {
+        rightMaximum = Math.max(rightMaximum, heights[right]);
+        water += rightMaximum - heights[right--];
+      }
+    }
+    return water;
+  }
+
   public static void main(String[] args) {
-    int[] values = {1, 3, -1, -3, 5, 3};
-    System.out.println("Array: " + java.util.Arrays.toString(values));
+    System.out.println("Trapped water: "
+        + trappedWater(new int[] {0, 1, 0, 2, 1, 0, 1, 3, 2, 1, 2, 1}));
   }
 }

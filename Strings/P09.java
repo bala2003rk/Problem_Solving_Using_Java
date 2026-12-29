@@ -1,14 +1,19 @@
 package Problem_Solving_Using_Java.Strings;
 
-/**
- * 9. Reverse Words
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** Reverses word order and normalizes whitespace between words. */
 public class P09 {
+  public static String reverseWords(String text) {
+    if (text == null || text.trim().isEmpty()) return "";
+    String[] words = text.trim().split("\\s+");
+    StringBuilder result = new StringBuilder();
+    for (int i = words.length - 1; i >= 0; i--) {
+      if (result.length() > 0) result.append(' ');
+      result.append(words[i]);
+    }
+    return result.toString();
+  }
+
   public static void main(String[] args) {
-    String text = "programming";
-    System.out.println("String length: " + text.length());
+    System.out.println("Reversed words: " + reverseWords("  Java strings are useful  "));
   }
 }

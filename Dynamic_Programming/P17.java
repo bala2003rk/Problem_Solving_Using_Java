@@ -1,17 +1,24 @@
 package Problem_Solving_Using_Java.Dynamic_Programming;
 
-/**
- * 17. Best Time Stock Cooldown
- *
- * Approach: identify input/output, choose the appropriate technique, and trace edge cases.
- * Complexity: depends on the chosen solution; analyze time and extra space explicitly.
- */
+/** 17. Maximum stock profit with a one-day cooldown after selling. */
 public class P17 {
+  public static int maxProfit(int[] prices) {
+    if (prices == null) throw new IllegalArgumentException("Prices must not be null");
+    int holding = Integer.MIN_VALUE;
+    int soldToday = Integer.MIN_VALUE;
+    int resting = 0;
+    for (int price : prices) {
+      if (price < 0) throw new IllegalArgumentException("Prices must be non-negative");
+      int previousHolding = holding;
+      int previousSold = soldToday;
+      holding = Math.max(holding, resting - price);
+      soldToday = previousHolding == Integer.MIN_VALUE ? Integer.MIN_VALUE : previousHolding + price;
+      resting = Math.max(resting, previousSold);
+    }
+    return Math.max(resting, soldToday);
+  }
+
   public static void main(String[] args) {
-    int[] dp = new int[6];
-    dp[0] = 1;
-    dp[1] = 1;
-    for (int i = 2; i < dp.length; i++) dp[i] = dp[i - 1] + dp[i - 2];
-    System.out.println("DP Fibonacci: " + dp[5]);
+    System.out.println("Maximum profit with cooldown = " + maxProfit(new int[] {1, 2, 3, 0, 2}));
   }
 }
